@@ -1,0 +1,4 @@
+modeles/
+modeles-backup/
+__pycache__/
+*.pyc
