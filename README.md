@@ -13,8 +13,6 @@ Traducteur **100 % local** (aucune connexion Internet requise pour traduire)
 
 ### ✉️ Instructions de l'utilisateur
 *L'agent lit cette section à chaque rapport et applique les nouvelles consignes.*
-- _20/12 — APPLIQUES : arrêt de l'entraînement en cours (v1 arrêtée) et reprise
-  depuis l'époque 5 avec le corpus enrichi (v2 lancée, 27 924 paires)._
 - _20/12 — EN COURS : génération de 10 000 nouvelles paires avec termes non latins
   ou étrangers préservés (ADN, OTAN, anglicismes…) via masquage/restauration →
   `corpus/paires_etrangeres.tsv` (script `generer_etrangeres.py`)._
