@@ -92,8 +92,8 @@ def main():
         "Bonjour, comment allez-vous ?",
     ]
     for fr in tests:
-        ids = sp_src.encode(fr, out_type=int)
-        results = translator.translate_batch([ids], max_decoding_length=128)
+        tokens = sp_src.encode(fr, out_type=str) + ["</s>"]
+        results = translator.translate_batch([tokens], max_decoding_length=128)
         la = sp_tgt.decode(results[0].hypotheses[0])
         print(f"FR : {fr}\nLA : {la}\n")
 

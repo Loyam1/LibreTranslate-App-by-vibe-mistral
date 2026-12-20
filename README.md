@@ -16,13 +16,19 @@ Traducteur **100 % local** (aucune connexion Internet requise pour traduire)
 - _Aucune pour le moment._
 
 ### 🚀 Entraînement fr→la (serveur 192.168.0.13)
-- _Rapport à venir._
+- _20/12 10:09_ — Époque 5 terminée (perte de validation : 1,814), époque 6 en cours.
+  Évaluation checkpoint époque 5 : BLEU 12,72 / chrF 42,42 (progression par rapport à l'époque 2).
 
 ### 📦 Export du modèle local (conversion CTranslate2 → .argosmodel)
-- _Rapport à venir._
+- _20/12 10:09_ — ✅ Checkpoint époque 5 exporté et converti en CTranslate2 int8.
+  Paquet créé : `modeles/translate-fr_la-1_9.argosmodel` (non installé).
+- ✅ Test de génération local réussi avec ctranslate2 + SentencePiece :
+  « Je ne sais pas. » → « Nescio. » ; « Bonjour, comment allez-vous ? » → « Salve, quomodo vales? ».
+- Prochaine étape : génération de paires en local avec ce modèle exporté.
 
 ### 🧹 Corpus corrigé (boucle itérative, sous-agent correction500)
-- _Rapport à venir._
+- _20/12 10:09_ — Sous-agent en cours : génération de 500 traductions sur le serveur,
+  puis correction latinienne et production de `corpus/echantillon_corrige.tsv`.
 
 ## Fonctionnalités
 
