@@ -7,3 +7,8 @@ __pycache__/
 
 # Document personnel de l'utilisateur (ne pas publier)
 LISEZ-MOI.md
+
+# Fichiers temporaires des sous-agents
+corpus/_fr0*.txt
+corpus/_lat0*.txt
+corpus/_out0*.tsv
