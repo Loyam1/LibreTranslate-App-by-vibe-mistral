@@ -21,6 +21,9 @@ Traducteur **100 % local** (aucune connexion Internet requise pour traduire)
 - _20/12 ~11:00_ — Progression : 48 % (étape 4501/9360). Ralentissement temporaire
   (~35 s/étape) dû aux générations des sous-agents sur le serveur ; l'entraînement
   continue sans interruption.
+- _20/12 ~11:20_ — Époque 6 terminée : perte de validation **1,843** (légère remontée
+  depuis 1,814 à l'époque 5 — le meilleur reste l'époque 5). Progression 53 %,
+  vitesse normale (~13,5 s/étape) rétablie.
 
 ### 📦 Export du modèle local (conversion CTranslate2 → .argosmodel)
 - _20/12 10:09_ — ✅ Checkpoint époque 5 exporté et converti en CTranslate2 int8.
@@ -53,6 +56,11 @@ Traducteur **100 % local** (aucune connexion Internet requise pour traduire)
 - Optimisation pour la suite : génération des 3 000 paires restantes **en local**
   (beaucoup plus rapide que le serveur) → `corpus/paires_locales_batch2.tsv`,
   puis correction en parallèle par plusieurs sous-agents.
+- _20/12 ~11:20_ — ✅ **OBJECTIF ATTEINT : 5 000 paires corrigées** dans
+  `corpus/corpus_corrige_5000.tsv` (500 pilote + 500 lot serveur + 1 000 local +
+  3 000 correction parallèle corrA/corrB/corrC ; 0 ligne malformée, colonnes
+  françaises vérifiées identiques). Prochaine étape : réentraînement avec ce
+  corpus enrichi.
 
 ### ✍️ Génération de nouvelles paires en local (en cours)
 - _20/12 ~10:45_ — ✅ Lot de 1 000 nouvelles paires **terminé** :
