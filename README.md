@@ -16,6 +16,8 @@ Traducteur **100 % local** (aucune connexion Internet requise pour traduire)
 - _20/12 — EN COURS : génération de 10 000 nouvelles paires avec termes non latins
   ou étrangers préservés (ADN, OTAN, anglicismes…) via masquage/restauration →
   `corpus/paires_etrangeres.tsv` (script `generer_etrangeres.py`)._
+- _20/12 — Une fois l'époque 1 de la v2 terminée : lancer une évaluation du modèle
+  (BLEU / chrF sur le jeu de validation) et rapporter les scores._
 
 ### 🚀 Entraînement fr→la (serveur 192.168.0.13)
 - _20/12 10:09_ — Époque 5 terminée (perte de validation : 1,814), époque 6 en cours.
