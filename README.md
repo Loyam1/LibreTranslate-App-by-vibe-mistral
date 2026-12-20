@@ -75,6 +75,9 @@ Traducteur **100 % local** (aucune connexion Internet requise pour traduire)
   3 000 correction parallèle corrA/corrB/corrC ; 0 ligne malformée, colonnes
   françaises vérifiées identiques). Prochaine étape : réentraînement avec ce
   corpus enrichi.
+- _20/12 ~12:15_ — ✅ Génération de paires avec termes étrangers : **8 877 paires
+  valides** (`corpus/paires_etrangeres.tsv`, 5 631 avec acronymes préservés).
+  Lot complémentaire de 2 000 candidats en cours pour approcher les 10 000.
 
 ### ✍️ Génération de nouvelles paires en local (en cours)
 - _20/12 ~10:45_ — ✅ Lot de 1 000 nouvelles paires **terminé** :

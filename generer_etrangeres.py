@@ -14,6 +14,8 @@ import ctranslate2
 import sentencepiece as spm
 
 NB = int(sys.argv[1]) if len(sys.argv) > 1 else 10000
+OFFSET_CAND = int(sys.argv[2]) if len(sys.argv) > 2 else 0
+SORTIE = sys.argv[3] if len(sys.argv) > 3 else "corpus/paires_etrangeres.tsv"
 random.seed(789)
 
 ACRONYME = re.compile(r"\b[A-Z]{2,}\b")
@@ -41,7 +43,7 @@ avec_termes = [l for l in lignes if ACRONYME.search(l) or ETRANGERS.search(l)]
 restek = [l for l in lignes if l not in set(avec_termes)]
 random.shuffle(avec_termes)
 random.shuffle(restek)
-candidates = (avec_termes + restek)[:NB]
+candidates = (avec_termes + restek)[OFFSET_CAND:OFFSET_CAND + NB]
 print(f"total uniques : {len(lignes)} | avec termes étrangers : {len(avec_termes)} | generation : {len(candidates)}")
 
 sp_src = spm.SentencePieceProcessor(model_file="modeles/translate-fr_la/source.spm")
@@ -78,7 +80,7 @@ for fr in candidates:
     if len(resultats) % 500 == 0:
         print(f"{len(resultats)} paires valides ({skip} écartées)…")
 
-sortie = Path("corpus/paires_etrangeres.tsv")
+sortie = Path(SORTIE)
 sortie.write_text("".join(f"{fr}\t{la}\n" for fr, la in resultats), encoding="utf-8")
 print(f"Terminé : {len(resultats)} paires écrites dans {sortie} ({skip} écartées)")
 for fr, la in resultats[:5]:
