@@ -40,6 +40,10 @@ Traducteur **100 % local** (aucune connexion Internet requise pour traduire)
 - _20/12 ~12:05_ — v2 : époque 1 en cours, étape 274/5238 (5 %), ~12,5 s/étape.
 - _20/12 ~12:35_ — v2 : époque 1 quasi terminée, étape 832/5238 (16 %) ; première
   évaluation de validation imminente.
+- _20/12 ~12:45_ — ✅ **Époque 1 de v2 terminée : perte de validation 1,76**
+  (meilleure que l'époque 5 de v1, 1,814). **Évaluation demandée par l'utilisateur
+  effectuée** : BLEU **15,33** / chrF **45,92** sur 100 phrases (contre 12,72 /
+  42,42 au checkpoint époque 5 de v1). Progression v2 : époque 2 en cours (21 %).
 - _20/12 ~12:05_ — Génération des 10 000 paires avec termes étrangers : **4 000
   paires valides** déjà produites (~16 % écartées car placeholder perdu).
 
