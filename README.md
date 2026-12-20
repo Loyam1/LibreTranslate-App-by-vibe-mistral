@@ -13,7 +13,9 @@ Traducteur **100 % local** (aucune connexion Internet requise pour traduire)
 
 ### ✉️ Instructions de l'utilisateur
 *L'agent lit cette section à chaque rapport et applique les nouvelles consignes.*
-- _Aucune pour le moment._
+- _20/12_ — Arrêter l'entraînement en cours du modèle.
+- Reprendre l'entraînement **depuis l'époque 5** avec le nouveau corpus (version la plus complète).
+- Générer **10 000 nouvelles paires** pour enrichir encore le corpus, en incluant des **mots non latins** (ex. « ADN ») ou des termes étrangers, afin de préparer le modèle à des situations inconnues ou imprévues.
 
 ### 🚀 Entraînement fr→la (serveur 192.168.0.13)
 - _20/12 10:09_ — Époque 5 terminée (perte de validation : 1,814), époque 6 en cours.
