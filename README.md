@@ -48,6 +48,11 @@ Traducteur **100 % local** (aucune connexion Internet requise pour traduire)
   (`corpus/paires_locales_corrige.tsv`, colonne française identique, diff = 0).
   Erreurs corrigées : calques syntaxiques, mots inventés, cas/accords, conjugaison,
   mots étrangers, chiffres altérés par le modèle.
+- _20/12 ~11:05_ — ✅ Lot serveur 501–1000 terminé : `corpus/echantillon_corrige2.tsv`
+  (500 paires, diff = 0). **Total corrigé : 2 000 / ~5 000 paires.**
+- Optimisation pour la suite : génération des 3 000 paires restantes **en local**
+  (beaucoup plus rapide que le serveur) → `corpus/paires_locales_batch2.tsv`,
+  puis correction en parallèle par plusieurs sous-agents.
 
 ### ✍️ Génération de nouvelles paires en local (en cours)
 - _20/12 ~10:45_ — ✅ Lot de 1 000 nouvelles paires **terminé** :

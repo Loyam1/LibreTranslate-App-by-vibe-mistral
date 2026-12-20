@@ -18,11 +18,11 @@ sp_src = spm.SentencePieceProcessor(model_file="modeles/translate-fr_la/source.s
 sp_tgt = spm.SentencePieceProcessor(model_file="modeles/translate-fr_la/target.spm")
 translator = ctranslate2.Translator("modeles/translate-fr_la/model", device="cpu")
 
-phrases = [
-    l.strip()
-    for l in Path("corpus/source_fr_bis_01.txt").read_text(encoding="utf-8").splitlines()
-    if l.strip()
-][OFFSET:OFFSET + NB]
+fichiers = sorted(Path("corpus").glob("source_fr_bis_*.txt"))
+lignes = []
+for f in fichiers:
+    lignes.extend(l.strip() for l in f.read_text(encoding="utf-8").splitlines() if l.strip())
+phrases = lignes[OFFSET:OFFSET + NB]
 
 resultats = []
 for i, fr in enumerate(phrases, 1):
