@@ -77,7 +77,8 @@ Traducteur **100 % local** (aucune connexion Internet requise pour traduire)
   corpus enrichi.
 - _20/12 ~12:15_ — ✅ Génération de paires avec termes étrangers : **8 877 paires
   valides** (`corpus/paires_etrangeres.tsv`, 5 631 avec acronymes préservés).
-  Lot complémentaire de 2 000 candidats en cours pour approcher les 10 000.
+  Lot complémentaire de 2 000 candidats relancé en décodage glouton avec écriture
+  incrémentale → `corpus/paires_etrangeres_2.tsv`, fusion prévue à sa finishing.
 
 ### ✍️ Génération de nouvelles paires en local (en cours)
 - _20/12 ~10:45_ — ✅ Lot de 1 000 nouvelles paires **terminé** :

@@ -52,6 +52,8 @@ translator = ctranslate2.Translator("modeles/translate-fr_la/model", device="cpu
 
 resultats = []
 skip = 0
+sortie = Path(SORTIE)
+fout = sortie.open("w", encoding="utf-8", newline="\n")
 for fr in candidates:
     if len(resultats) >= NB:
         break
@@ -64,7 +66,7 @@ for fr in candidates:
         placeholders.append((ph, t))
         masque = masque.replace(t, ph, 1)
     tokens = sp_src.encode(masque, out_type=str) + ["</s>"]
-    res = translator.translate_batch([tokens], max_decoding_length=160, beam_size=2)
+    res = translator.translate_batch([tokens], max_decoding_length=128, beam_size=1)
     la = sp_tgt.decode(res[0].hypotheses[0])
     # Restauration : si un placeholder a été perdu, on écarte la paire
     ok = True
@@ -77,11 +79,12 @@ for fr in candidates:
         skip += 1
         continue
     resultats.append((fr, la))
+    fout.write(f"{fr}\t{la}\n")
+    fout.flush()
     if len(resultats) % 500 == 0:
         print(f"{len(resultats)} paires valides ({skip} écartées)…")
 
-sortie = Path(SORTIE)
-sortie.write_text("".join(f"{fr}\t{la}\n" for fr, la in resultats), encoding="utf-8")
+fout.close()
 print(f"Terminé : {len(resultats)} paires écrites dans {sortie} ({skip} écartées)")
 for fr, la in resultats[:5]:
     print(f"FR : {fr}\nLA : {la}\n")
