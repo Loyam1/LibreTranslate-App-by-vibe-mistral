@@ -79,6 +79,9 @@ Traducteur **100 % local** (aucune connexion Internet requise pour traduire)
   valides** (`corpus/paires_etrangeres.tsv`, 5 631 avec acronymes préservés).
   Lot complémentaire de 2 000 candidats relancé en décodage glouton avec écriture
   incrémentale → `corpus/paires_etrangeres_2.tsv`, fusion prévue à sa finishing.
+- _20/12 ~12:30_ — ✅ **10 877 paires au total** après fusion du lot
+  complémentaire (0 ligne malformée, 0 doublon de phrase française).
+  Prochaine étape : intégration à un corpus d'entraînement enrichi.
 
 ### ✍️ Génération de nouvelles paires en local (en cours)
 - _20/12 ~10:45_ — ✅ Lot de 1 000 nouvelles paires **terminé** :
