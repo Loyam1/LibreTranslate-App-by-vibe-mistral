@@ -25,6 +25,10 @@ Traducteur **100 % local** (aucune connexion Internet requise pour traduire)
 - ✅ Test de génération local réussi avec ctranslate2 + SentencePiece :
   « Je ne sais pas. » → « Nescio. » ; « Bonjour, comment allez-vous ? » → « Salve, quomodo vales? ».
 - Prochaine étape : génération de paires en local avec ce modèle exporté.
+- _20/12 ~10:15_ — ✅ Génération locale autonome réussie : 100 paires fr→la produites
+  en quelques minutes avec `generer_local.py` → `corpus/paires_locales_test.tsv`.
+  Qualité variable sur le registre scientifique (modèle encore en apprentissage,
+  époque 5) ; le pipeline local est validé de bout en bout.
 
 ### 🧹 Corpus corrigé (boucle itérative, sous-agent correction500)
 - _20/12 10:09_ — Sous-agent en cours : génération de 500 traductions sur le serveur,

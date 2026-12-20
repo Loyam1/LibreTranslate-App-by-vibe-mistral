@@ -1,0 +1,39 @@
+# -*- coding: utf-8 -*-
+"""Génère des paires fr->la en LOCAL avec le modèle exporté (CTranslate2).
+Source des phrases françaises : corpus/source_fr_bis_01.txt (registre non littéraire).
+Sortie : corpus/paires_locales_test.tsv (fr<TAB>la).
+Usage : py -3.12 -X utf8 generer_local.py [nb_phrases]
+"""
+import sys
+from pathlib import Path
+
+import ctranslate2
+import sentencepiece as spm
+
+NB = int(sys.argv[1]) if len(sys.argv) > 1 else 100
+
+sp_src = spm.SentencePieceProcessor(model_file="modeles/translate-fr_la/source.spm")
+sp_tgt = spm.SentencePieceProcessor(model_file="modeles/translate-fr_la/target.spm")
+translator = ctranslate2.Translator("modeles/translate-fr_la/model", device="cpu")
+
+phrases = [
+    l.strip()
+    for l in Path("corpus/source_fr_bis_01.txt").read_text(encoding="utf-8").splitlines()
+    if l.strip()
+][:NB]
+
+resultats = []
+for i, fr in enumerate(phrases, 1):
+    tokens = sp_src.encode(fr, out_type=str) + ["</s>"]
+    res = translator.translate_batch([tokens], max_decoding_length=128, beam_size=2)
+    la = sp_tgt.decode(res[0].hypotheses[0])
+    resultats.append((fr, la))
+    if i % 20 == 0:
+        print(f"{i}/{len(phrases)} générées…")
+
+sortie = Path("corpus/paires_locales_test.tsv")
+sortie.write_text(
+    "".join(f"{fr}\t{la}\n" for fr, la in resultats), encoding="utf-8")
+print(f"Terminé : {len(resultats)} paires écrites dans {sortie}")
+for fr, la in resultats[:5]:
+    print(f"FR : {fr}\nLA : {la}\n")
