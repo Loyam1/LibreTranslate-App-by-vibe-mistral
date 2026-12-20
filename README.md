@@ -31,13 +31,17 @@ Traducteur **100 % local** (aucune connexion Internet requise pour traduire)
   époque 5) ; le pipeline local est validé de bout en bout.
 
 ### 🧹 Corpus corrigé (boucle itérative, sous-agent correction500)
-- _20/12 10:09_ — Sous-agent en cours : génération de 500 traductions sur le serveur,
-  puis correction latinienne et production de `corpus/echantillon_corrige.tsv`.
+- _20/12 ~10:45_ — ✅ **Pilote terminé : 500 paires corrigées** (`corpus/echantillon_corrige.tsv`,
+  colonne française strictement identique, diff = 0).
+- Erreurs corrigées : accords cas/genre/nombre, conjugaison, mots inventés,
+  répétitions pathologiques, calques syntaxiques français, vocabulaire erroné.
+- Génération locale parallèle : lot de **1 000 nouvelles paires terminé**
+  (`corpus/paires_locales_batch.tsv`).
+- Prochaine étape : passage à l'échelle vers ~5 000 paires corrigées par batches.
 
 ### ✍️ Génération de nouvelles paires en local (en cours)
-- _20/12 ~10:20_ — Lot de **1 000 phrases neuves** en génération en arrière-plan
-  avec le modèle exporté (`generer_local.py 1000 100`) → `corpus/paires_locales_batch.tsv`.
-  Suite du test de 100 paires ; la génération continuera en autonomie.
+- _20/12 ~10:45_ — ✅ Lot de 1 000 nouvelles paires **terminé** :
+  `corpus/paires_locales_batch.tsv` (1 000 lignes, générées localement avec le modèle exporté).
 
 ## Fonctionnalités
 
