@@ -13,9 +13,11 @@ Traducteur **100 % local** (aucune connexion Internet requise pour traduire)
 
 ### ✉️ Instructions de l'utilisateur
 *L'agent lit cette section à chaque rapport et applique les nouvelles consignes.*
-- _20/12_ — Arrêter l'entraînement en cours du modèle.
-- Reprendre l'entraînement **depuis l'époque 5** avec le nouveau corpus (version la plus complète).
-- Générer **10 000 nouvelles paires** pour enrichir encore le corpus, en incluant des **mots non latins** (ex. « ADN ») ou des termes étrangers, afin de préparer le modèle à des situations inconnues ou imprévues.
+- _20/12 — APPLIQUES : arrêt de l'entraînement en cours (v1 arrêtée) et reprise
+  depuis l'époque 5 avec le corpus enrichi (v2 lancée, 27 924 paires)._
+- _20/12 — EN COURS : génération de 10 000 nouvelles paires avec termes non latins
+  ou étrangers préservés (ADN, OTAN, anglicismes…) via masquage/restauration →
+  `corpus/paires_etrangeres.tsv` (script `generer_etrangeres.py`)._
 
 ### 🚀 Entraînement fr→la (serveur 192.168.0.13)
 - _20/12 10:09_ — Époque 5 terminée (perte de validation : 1,814), époque 6 en cours.
@@ -29,10 +31,12 @@ Traducteur **100 % local** (aucune connexion Internet requise pour traduire)
 - _20/12 ~11:35_ — Époque 7 en cours, progression **56 %** (étape 5273/9360).
   Tous les sous-agents de correction sont au repos (missions terminées).
 - _20/12 ~11:50_ — Époque 7 terminée : perte de validation **1,873** (deuxième
-  époque consécutive sans amélioration ; meilleur = époque 5, 1,814). L'arrêt
-  anticipé devrait se déclencher à l'époque 8 si aucune amélioration. Progression
-  59 %. Réentraînement depuis l'époque 5 avec corpus enrichi (+5 000 paires
-  corrigées) en préparation.
+  époque consécutive sans amélioration ; meilleur = époque 5, 1,814). Progression
+  59 %.
+- _20/12 ~12:00_ — **INSTRUCTIONS APPLIQUÉES** : v1 arrêtée. **v2 lancée** depuis
+  le checkpoint époque 5 avec `corpus_enrichi_train.tsv` (27 924 paires),
+  lr 5e-5, 6 époques max → `sortie_frla_v2/`, log `entrainement_v2.log`.
+  La reprise auto au redémarrage a été mise à jour pour v2.
 
 ### 📦 Export du modèle local (conversion CTranslate2 → .argosmodel)
 - _20/12 10:09_ — ✅ Checkpoint époque 5 exporté et converti en CTranslate2 int8.
