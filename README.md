@@ -24,6 +24,8 @@ Traducteur **100 % local** (aucune connexion Internet requise pour traduire)
 - _20/12 ~11:20_ — Époque 6 terminée : perte de validation **1,843** (légère remontée
   depuis 1,814 à l'époque 5 — le meilleur reste l'époque 5). Progression 53 %,
   vitesse normale (~13,5 s/étape) rétablie.
+- _20/12 ~11:35_ — Époque 7 en cours, progression **56 %** (étape 5273/9360).
+  Tous les sous-agents de correction sont au repos (missions terminées).
 
 ### 📦 Export du modèle local (conversion CTranslate2 → .argosmodel)
 - _20/12 10:09_ — ✅ Checkpoint époque 5 exporté et converti en CTranslate2 int8.
