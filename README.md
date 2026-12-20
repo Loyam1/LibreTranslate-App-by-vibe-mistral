@@ -38,6 +38,9 @@ Traducteur **100 % local** (aucune connexion Internet requise pour traduire)
 - Génération locale parallèle : lot de **1 000 nouvelles paires terminé**
   (`corpus/paires_locales_batch.tsv`).
 - Prochaine étape : passage à l'échelle vers ~5 000 paires corrigées par batches.
+- _20/12 ~10:50_ — Deux sous-agents en parallèle : `correction500` (lots serveur
+  501–1000 puis montage vers 5 000) et `correction_local` (correction des 1 000
+  paires générées en local → `corpus/paires_locales_corrige.tsv`).
 
 ### ✍️ Génération de nouvelles paires en local (en cours)
 - _20/12 ~10:45_ — ✅ Lot de 1 000 nouvelles paires **terminé** :
