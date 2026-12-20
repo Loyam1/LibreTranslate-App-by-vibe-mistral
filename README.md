@@ -35,6 +35,9 @@ Traducteur **100 % local** (aucune connexion Internet requise pour traduire)
   le checkpoint époque 5 avec `corpus_enrichi_train.tsv` (27 924 paires),
   lr 5e-5, 6 époques max → `sortie_frla_v2/`, log `entrainement_v2.log`.
   La reprise auto au redémarrage a été mise à jour pour v2.
+- _20/12 ~12:05_ — v2 : époque 1 en cours, étape 274/5238 (5 %), ~12,5 s/étape.
+- _20/12 ~12:05_ — Génération des 10 000 paires avec termes étrangers : **4 000
+  paires valides** déjà produites (~16 % écartées car placeholder perdu).
 
 ### 📦 Export du modèle local (conversion CTranslate2 → .argosmodel)
 - _20/12 10:09_ — ✅ Checkpoint époque 5 exporté et converti en CTranslate2 int8.
