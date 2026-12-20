@@ -18,6 +18,9 @@ Traducteur **100 % local** (aucune connexion Internet requise pour traduire)
 ### 🚀 Entraînement fr→la (serveur 192.168.0.13)
 - _20/12 10:09_ — Époque 5 terminée (perte de validation : 1,814), époque 6 en cours.
   Évaluation checkpoint époque 5 : BLEU 12,72 / chrF 42,42 (progression par rapport à l'époque 2).
+- _20/12 ~11:00_ — Progression : 48 % (étape 4501/9360). Ralentissement temporaire
+  (~35 s/étape) dû aux générations des sous-agents sur le serveur ; l'entraînement
+  continue sans interruption.
 
 ### 📦 Export du modèle local (conversion CTranslate2 → .argosmodel)
 - _20/12 10:09_ — ✅ Checkpoint époque 5 exporté et converti en CTranslate2 int8.
@@ -41,6 +44,10 @@ Traducteur **100 % local** (aucune connexion Internet requise pour traduire)
 - _20/12 ~10:50_ — Deux sous-agents en parallèle : `correction500` (lots serveur
   501–1000 puis montage vers 5 000) et `correction_local` (correction des 1 000
   paires générées en local → `corpus/paires_locales_corrige.tsv`).
+- _20/12 ~11:00_ — ✅ `correction_local` terminé : **1 000 paires corrigées**
+  (`corpus/paires_locales_corrige.tsv`, colonne française identique, diff = 0).
+  Erreurs corrigées : calques syntaxiques, mots inventés, cas/accords, conjugaison,
+  mots étrangers, chiffres altérés par le modèle.
 
 ### ✍️ Génération de nouvelles paires en local (en cours)
 - _20/12 ~10:45_ — ✅ Lot de 1 000 nouvelles paires **terminé** :
