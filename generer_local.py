@@ -11,6 +11,8 @@ import ctranslate2
 import sentencepiece as spm
 
 NB = int(sys.argv[1]) if len(sys.argv) > 1 else 100
+OFFSET = int(sys.argv[2]) if len(sys.argv) > 2 else 0
+SORTIE = sys.argv[3] if len(sys.argv) > 3 else "corpus/paires_locales_test.tsv"
 
 sp_src = spm.SentencePieceProcessor(model_file="modeles/translate-fr_la/source.spm")
 sp_tgt = spm.SentencePieceProcessor(model_file="modeles/translate-fr_la/target.spm")
@@ -20,7 +22,7 @@ phrases = [
     l.strip()
     for l in Path("corpus/source_fr_bis_01.txt").read_text(encoding="utf-8").splitlines()
     if l.strip()
-][:NB]
+][OFFSET:OFFSET + NB]
 
 resultats = []
 for i, fr in enumerate(phrases, 1):
@@ -31,7 +33,7 @@ for i, fr in enumerate(phrases, 1):
     if i % 20 == 0:
         print(f"{i}/{len(phrases)} générées…")
 
-sortie = Path("corpus/paires_locales_test.tsv")
+sortie = Path(SORTIE)
 sortie.write_text(
     "".join(f"{fr}\t{la}\n" for fr, la in resultats), encoding="utf-8")
 print(f"Terminé : {len(resultats)} paires écrites dans {sortie}")

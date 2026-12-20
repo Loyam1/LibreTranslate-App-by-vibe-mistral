@@ -34,6 +34,11 @@ Traducteur **100 % local** (aucune connexion Internet requise pour traduire)
 - _20/12 10:09_ — Sous-agent en cours : génération de 500 traductions sur le serveur,
   puis correction latinienne et production de `corpus/echantillon_corrige.tsv`.
 
+### ✍️ Génération de nouvelles paires en local (en cours)
+- _20/12 ~10:20_ — Lot de **1 000 phrases neuves** en génération en arrière-plan
+  avec le modèle exporté (`generer_local.py 1000 100`) → `corpus/paires_locales_batch.tsv`.
+  Suite du test de 100 paires ; la génération continuera en autonomie.
+
 ## Fonctionnalités
 
 - Fenêtre d'application native (moteur WebView2 intégré à Windows) : pas de
