@@ -74,7 +74,7 @@ class App:
             try:
                 self.proc = subprocess.Popen(
                     find_server_command()
-                    + ["--load-only", "es,fr,en", "--port", "5001"],
+                    + ["--load-only", "es,fr,en,el,la", "--port", "5001"],
                     creationflags=CREATE_NO_WINDOW,
                 )
                 self.owns_server = True

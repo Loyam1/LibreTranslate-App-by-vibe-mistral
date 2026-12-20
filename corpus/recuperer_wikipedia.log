@@ -1,0 +1,66 @@
+1/4 titres aléatoires...
+  ! erreur (HTTP Error 429: Too Many Requests), nouvelle tentative dans 10s
+  ! erreur (HTTP Error 429: Too Many Requests), nouvelle tentative dans 20s
+  ! erreur (HTTP Error 429: Too Many Requests), nouvelle tentative dans 30s
+  ! erreur (<urlopen error [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant>), nouvelle tentative dans 2s
+  ! erreur (<urlopen error [Errno 11001] getaddrinfo failed>), nouvelle tentative dans 4s
+  ! erreur (<urlopen error [Errno 11001] getaddrinfo failed>), nouvelle tentative dans 6s
+  ! erreur (<urlopen error [Errno 11001] getaddrinfo failed>), nouvelle tentative dans 8s
+  ! erreur (<urlopen error [Errno 11001] getaddrinfo failed>), nouvelle tentative dans 10s
+  220 titres aléatoires
+2/4 titres des catégories scientifiques...
+  ! erreur (<urlopen error [Errno 11001] getaddrinfo failed>), nouvelle tentative dans 2s
+  ! erreur (<urlopen error [Errno 11001] getaddrinfo failed>), nouvelle tentative dans 4s
+  ! erreur (<urlopen error [Errno 11001] getaddrinfo failed>), nouvelle tentative dans 6s
+  ! erreur (<urlopen error [Errno 11001] getaddrinfo failed>), nouvelle tentative dans 8s
+  ! erreur (<urlopen error [Errno 11001] getaddrinfo failed>), nouvelle tentative dans 10s
+  Catégorie:Astrophysique : 0 titres
+  ! erreur (<urlopen error [Errno 11001] getaddrinfo failed>), nouvelle tentative dans 2s
+  ! erreur (<urlopen error [Errno 11001] getaddrinfo failed>), nouvelle tentative dans 4s
+  ! erreur (<urlopen error [Errno 11001] getaddrinfo failed>), nouvelle tentative dans 6s
+  ! erreur (<urlopen error [Errno 11001] getaddrinfo failed>), nouvelle tentative dans 8s
+  ! erreur (<urlopen error [Errno 11001] getaddrinfo failed>), nouvelle tentative dans 10s
+  Catégorie:Génétique : 0 titres
+  ! erreur (<urlopen error [Errno 11001] getaddrinfo failed>), nouvelle tentative dans 2s
+  ! erreur (<urlopen error [Errno 11001] getaddrinfo failed>), nouvelle tentative dans 4s
+  ! erreur (<urlopen error [Errno 11001] getaddrinfo failed>), nouvelle tentative dans 6s
+  ! erreur (<urlopen error [Errno 11001] getaddrinfo failed>), nouvelle tentative dans 8s
+  ! erreur (<urlopen error [Errno 11001] getaddrinfo failed>), nouvelle tentative dans 10s
+  Catégorie:Neurosciences : 0 titres
+  Catégorie:Chimie organique : 59 titres
+  Catégorie:Mécanique quantique : 115 titres
+  Catégorie:Évolutionnisme : 0 titres
+  Catégorie:Immunologie : 161 titres
+  Catégorie:Climatologie : 105 titres
+  Catégorie:Minéralogie : 89 titres
+  Catégorie:Biologie cellulaire : 323 titres
+  Catégorie:Aéronautique : 21 titres
+  Catégorie:Informatique théorique : 135 titres
+  Catégorie:Écologie : 164 titres
+  Catégorie:Pharmacologie : 116 titres
+  Catégorie:Vulcanologie : 0 titres
+  1200 titres scientifiques retenus
+3/4 extraits des articles scientifiques...
+  extraits : 20 articles...
+  ! erreur (HTTP Error 429: Too Many Requests), nouvelle tentative dans 10s
+  ! erreur (HTTP Error 429: Too Many Requests), nouvelle tentative dans 20s
+  extraits : 219 articles...
+  ! erreur (HTTP Error 429: Too Many Requests), nouvelle tentative dans 10s
+  ! erreur (HTTP Error 429: Too Many Requests), nouvelle tentative dans 20s
+  extraits : 418 articles...
+  ! erreur (HTTP Error 429: Too Many Requests), nouvelle tentative dans 10s
+  ! erreur (HTTP Error 429: Too Many Requests), nouvelle tentative dans 20s
+  extraits : 616 articles...
+  ! erreur (HTTP Error 429: Too Many Requests), nouvelle tentative dans 10s
+  ! erreur (HTTP Error 429: Too Many Requests), nouvelle tentative dans 20s
+  extraits : 814 articles...
+  ! erreur (HTTP Error 429: Too Many Requests), nouvelle tentative dans 10s
+  extraits : 1013 articles...
+  ! erreur (HTTP Error 429: Too Many Requests), nouvelle tentative dans 10s
+  ! erreur (HTTP Error 429: Too Many Requests), nouvelle tentative dans 20s
+  ! erreur (HTTP Error 429: Too Many Requests), nouvelle tentative dans 30s
+4/4 extraits des articles aléatoires...
+  extraits : 19 articles...
+  ! erreur (HTTP Error 429: Too Many Requests), nouvelle tentative dans 10s
+  extraits : 195 articles...
+total : 1386 articles -> C:\Users\mayol_qo0tzvv\Desktop\LibreTranslate\corpus\sources\wiki_raw.jsonl

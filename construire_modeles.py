@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Construit les modèles de traduction DIRECTS espagnol<->français
-au format .argosmodel, à partir des modèles officiels OPUS-MT
-(Helsinki-NLP/opus-mt-es-fr et Helsinki-NLP/opus-mt-fr-es).
+et français<->grec au format .argosmodel, à partir des modèles
+officiels OPUS-MT (Helsinki-NLP).
 
 Étapes par paire de langues :
   1. Conversion en CTranslate2 (quantification int8).
@@ -26,11 +26,27 @@ from pathlib import Path
 from huggingface_hub import hf_hub_download
 
 OUT = Path("modeles")
+# Chaque paire : (source, cible, modèle HF, préfixe de langue cible ou None).
+# Les modèles multilingues (ex. opus-mt-en-ROMANCE) exigent un préfixe
+# ">>code<<" en début de phrase source pour sélectionner la langue cible.
 PAIRS = [
-    ("es", "fr", "Helsinki-NLP/opus-mt-es-fr"),
-    ("fr", "es", "Helsinki-NLP/opus-mt-fr-es"),
+    ("es", "fr", "Helsinki-NLP/opus-mt-es-fr", None),
+    ("fr", "es", "Helsinki-NLP/opus-mt-fr-es", None),
+    ("fr", "el", "Helsinki-NLP/opus-mt-fr-el", None),
+    ("el", "fr", "Helsinki-NLP/opus-mt-el-fr", None),
+    # Latin : pas de modèle direct fr<->la public ; on passe par l'anglais
+    # (le latin fait partie du groupe « ROMANCE » d'OPUS-MT). LibreTranslate
+    # pivote ensuite automatiquement fr -> en -> la et la -> en -> fr.
+    ("la", "en", "Helsinki-NLP/opus-mt-ROMANCE-en", None),
+    ("en", "la", "Helsinki-NLP/opus-mt-en-ROMANCE", ">>la<<"),
 ]
-LANG_NAMES = {"es": "Spanish", "fr": "French", "en": "English"}
+LANG_NAMES = {
+    "es": "Spanish",
+    "fr": "French",
+    "en": "English",
+    "el": "Greek",
+    "la": "Latin",
+}
 
 
 def stanza_dir_for(lang: str) -> Path | None:
@@ -52,7 +68,7 @@ def stanza_dir_for(lang: str) -> Path | None:
     return None
 
 
-def build(from_code: str, to_code: str, model_id: str) -> Path:
+def build(from_code: str, to_code: str, model_id: str, target_prefix: str | None = None) -> Path:
     name = f"translate-{from_code}_{to_code}"
     pkg_dir = OUT / name
     model_dir = pkg_dir / "model"
@@ -64,7 +80,7 @@ def build(from_code: str, to_code: str, model_id: str) -> Path:
     print("Conversion CTranslate2 (int8)…")
     subprocess.run(
         [sys.executable, "-m", "ctranslate2.converters.transformers",
-         "--model_path", model_id, "--output_dir", str(model_dir),
+         "--model", model_id, "--output_dir", str(model_dir),
          "--quantization", "int8", "--force"],
         check=True,
     )
@@ -80,6 +96,11 @@ def build(from_code: str, to_code: str, model_id: str) -> Path:
     for fname in ("source.spm", "target.spm"):
         shutil.copy(hf_hub_download(model_id, fname), pkg_dir / fname)
     print("source.spm + target.spm copiés")
+
+    # 3bis. Préfixe de langue cible pour les modèles multilingues
+    if target_prefix:
+        (pkg_dir / "target_prefix.txt").write_text(target_prefix, encoding="utf-8")
+        print(f"target_prefix.txt = {target_prefix}")
 
     # 4. stanza (découpage de phrases), depuis un paquet officiel X<->en
     stanza = stanza_dir_for(from_code) or stanza_dir_for(to_code)
@@ -105,15 +126,23 @@ def build(from_code: str, to_code: str, model_id: str) -> Path:
     model_file = OUT / f"{name}-1_9.argosmodel"
     with zipfile.ZipFile(model_file, "w", zipfile.ZIP_DEFLATED) as zf:
         for path in sorted(pkg_dir.rglob("*")):
-            if path.is_file() and pkg_dir not in path.parents[:0]:
-                zf.write(path, path.relative_to(pkg_dir).as_posix())
+            if path.is_file():
+                # Le dossier racine doit être inclus dans l'archive :
+                # install_from_path extrait le zip directement dans le
+                # dossier des paquets Argos.
+                zf.write(path, f"{name}-1_9/{path.relative_to(pkg_dir).as_posix()}")
     print(f"Paquet créé : {model_file}")
     return model_file
 
 
 def main() -> None:
     OUT.mkdir(exist_ok=True)
-    files = [build(*pair) for pair in PAIRS]
+    pairs = PAIRS
+    if len(sys.argv) > 1:
+        # Construction sélective : python construire_modeles.py la en
+        wanted = set(sys.argv[1:])
+        pairs = [p for p in PAIRS if p[0] in wanted or p[1] in wanted]
+    files = [build(*pair) for pair in pairs]
 
     print("\nInstallation des paquets…")
     from argostranslate import package as argos_pkg

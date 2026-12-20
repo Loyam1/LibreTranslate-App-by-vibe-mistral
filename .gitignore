@@ -1,4 +1,9 @@
+# Artefacts de build et modèles lourds (régénérés localement)
+export_modele/
 modeles/
 modeles-backup/
 __pycache__/
 *.pyc
+
+# Document personnel de l'utilisateur (ne pas publier)
+LISEZ-MOI.md

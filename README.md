@@ -7,18 +7,44 @@ Traducteur **100 % local** (aucune connexion Internet requise pour traduire)
 > 🤖 **Ce projet a été conçu, débogué et construit de A à Z par Mistral Vibe**,
 > l'agent IA de Mistral AI, à la demande de son utilisateur.
 
+## 📊 Suivi d'avancement (rapports automatiques de l'agent IA)
+
+*Rapport mis à jour chaque heure pendant que la session de l'agent est active.*
+
+### ✉️ Instructions de l'utilisateur
+*L'agent lit cette section à chaque rapport et applique les nouvelles consignes.*
+- _Aucune pour le moment._
+
+### 🚀 Entraînement fr→la (serveur 192.168.0.13)
+- _Rapport à venir._
+
+### 📦 Export du modèle local (conversion CTranslate2 → .argosmodel)
+- _Rapport à venir._
+
+### 🧹 Corpus corrigé (boucle itérative, sous-agent correction500)
+- _Rapport à venir._
+
 ## Fonctionnalités
 
 - Fenêtre d'application native (moteur WebView2 intégré à Windows) : pas de
   barre d'URL, comme une vraie app
 - Écran de chargement pendant le démarrage du serveur (~15-20 s)
 - **Fermer la fenêtre (croix) éteint automatiquement le serveur**
-- Traduction directe es↔fr : les modèles officiels Argos/LibreTranslate ne
-  fournissent que des paires X↔en ; ici les deux modèles directs ont été
+- Traduction directe es↔fr et fr↔el : les modèles officiels Argos/LibreTranslate
+  ne fournissent que des paires X↔en ; ici les modèles directs ont été
   fabriqués à partir des modèles OPUS-MT de l'université d'Helsinki
-  ([Helsinki-NLP/opus-mt-es-fr](https://huggingface.co/Helsinki-NLP/opus-mt-es-fr)
-  et [opus-mt-fr-es](https://huggingface.co/Helsinki-NLP/opus-mt-fr-es)),
+  ([Helsinki-NLP/opus-mt-es-fr](https://huggingface.co/Helsinki-NLP/opus-mt-es-fr),
+  [opus-mt-fr-es](https://huggingface.co/Helsinki-NLP/opus-mt-fr-es),
+  [opus-mt-fr-el](https://huggingface.co/Helsinki-NLP/opus-mt-fr-el) et
+  [opus-mt-el-fr](https://huggingface.co/Helsinki-NLP/opus-mt-el-fr)),
   convertis en CTranslate2 puis empaquetés au format `.argosmodel`
+- Traduction fr↔latin **via pivot par l'anglais** : pas de modèle direct
+  fr↔la public, on utilise les modèles multilingues
+  [opus-mt-ROMANCE-en](https://huggingface.co/Helsinki-NLP/opus-mt-ROMANCE-en)
+  et [opus-mt-en-ROMANCE](https://huggingface.co/Helsinki-NLP/opus-mt-en-ROMANCE)
+  (le latin fait partie du groupe « ROMANCE ») ; la sélection du latin se fait
+  par un préfixe `>>la<<` géré par le patch du tokeniseur. Qualité correcte
+  mais inférieure aux paires directes.
 - L'anglais (en) reste disponible en plus (modèles officiels)
 
 ## Installation
@@ -30,7 +56,7 @@ Double-cliquez sur **`install.bat`**. Il :
 
 1. installe les dépendances (`libretranslate`, `pywebview`, `ctranslate2`…) ;
 2. applique automatiquement les correctifs à `argostranslate` (voir plus bas) ;
-3. télécharge et construit les deux modèles directs es↔fr (~10-15 min) ;
+3. télécharge et construit les modèles directs es↔fr et fr↔el (~15 min) ;
 4. crée un raccourci **LibreTranslate ES-FR** sur le Bureau.
 
 Ensuite : double-cliquez sur le raccourci (ou sur `LibreTranslate.pyw`),

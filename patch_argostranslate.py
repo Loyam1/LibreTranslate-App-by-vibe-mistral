@@ -59,13 +59,45 @@ class DualSentencePieceTokenizer(Tokenizer):
         )
 '''
 
+PREFIX_CLASS = '''
+
+class PrefixSentencePieceTokenizer(DualSentencePieceTokenizer):
+    """Dual tokenizer that prepends a target-language token to the input.
+
+    Needed for multilingual OPUS-MT models (e.g. opus-mt-en-ROMANCE) which
+    require a source prefix like ">>la<<" to select the target language.
+    The prefix is read from the package's target_prefix.txt file.
+    """
+
+    def __init__(self, source_model_file: Path, target_model_file: Path, prefix: str):
+        super().__init__(source_model_file, target_model_file)
+        self.prefix = prefix
+
+    def encode(self, sentence: str) -> List[str]:
+        # Le jeton de langue doit être passé ENTIER : le modèle SentencePiece
+        # ne le connaît pas, mais il figure dans le vocabulaire du modèle
+        # CTranslate2 converti.
+        return [self.prefix] + self.lazy_source().encode(sentence, out_type=str)
+
+    def decode(self, tokens: List[str]) -> str:
+        # Retire le jeton de langue que le modèle recopie en début de sortie.
+        while tokens and tokens[0].startswith(">>") and tokens[0].endswith("<<"):
+            tokens = tokens[1:]
+        return super().decode(tokens)
+'''
+
 # --- 1. tokenizer.py : ajouter la classe DualSentencePieceTokenizer ---------
 tok = TOK.read_text(encoding="utf-8")
 if "class DualSentencePieceTokenizer" in tok:
     print("tokenizer.py : déjà patché, rien à faire")
 else:
-    TOK.write_text(tok + DUAL_CLASS, encoding="utf-8")
-    print("tokenizer.py : classe DualSentencePieceTokenizer ajoutée")
+    TOK.write_text(tok + DUAL_CLASS + PREFIX_CLASS, encoding="utf-8")
+    print("tokenizer.py : classes DualSentencePieceTokenizer et PrefixSentencePieceTokenizer ajoutées")
+
+if "class PrefixSentencePieceTokenizer" not in tok:
+    # tokenizer déjà patché pour le dual mais pas pour le préfixe
+    TOK.write_text(tok + PREFIX_CLASS, encoding="utf-8")
+    print("tokenizer.py : classe PrefixSentencePieceTokenizer ajoutée")
 
 # --- 2. package.py : charger cette classe pour les paquets source/target spm
 pkg = PKG.read_text(encoding="utf-8")
@@ -93,5 +125,38 @@ else:
     pkg = pkg.replace(old_paths, new_paths).replace(old_chain, new_chain)
     PKG.write_text(pkg, encoding="utf-8")
     print("package.py : chargement du tokeniseur source/cible ajouté")
+
+# --- 3. package.py : préfixe de langue cible (modèles multilingues) ----------
+pkg = PKG.read_text(encoding="utf-8")
+if "PrefixSentencePieceTokenizer" in pkg:
+    print("package.py : préfixe déjà patché, rien à faire")
+else:
+    old_dual = '''        if src_spm_path.exists() and trg_spm_path.exists():
+            from argostranslate.tokenizer import DualSentencePieceTokenizer
+
+            self.tokenizer = DualSentencePieceTokenizer(src_spm_path, trg_spm_path)'''
+    new_dual = '''        if src_spm_path.exists() and trg_spm_path.exists():
+            from argostranslate.tokenizer import (
+                DualSentencePieceTokenizer,
+                PrefixSentencePieceTokenizer,
+            )
+
+            prefix_path = package_path / "target_prefix.txt"
+            if prefix_path.exists():
+                self.tokenizer = PrefixSentencePieceTokenizer(
+                    src_spm_path,
+                    trg_spm_path,
+                    prefix_path.read_text(encoding="utf-8").strip(),
+                )
+            else:
+                self.tokenizer = DualSentencePieceTokenizer(src_spm_path, trg_spm_path)'''
+    if old_dual not in pkg:
+        raise SystemExit(
+            "package.py : motif du tokeniseur dual introuvable — "
+            "relancez ce script depuis une installation fraîche."
+        )
+    pkg = pkg.replace(old_dual, new_dual)
+    PKG.write_text(pkg, encoding="utf-8")
+    print("package.py : chargement du préfixe de langue cible ajouté")
 
 print("Patchs appliqués. Relancez LibreTranslate.pyw.")
